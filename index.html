@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMM & Donat Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .card {
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid #334155;
+    }
+    h2 {
+      margin: 0 0 8px 0;
+      font-size: 20px;
+    }
+    p {
+      margin: 0 0 12px 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #94a3b8;
+    }
+    select, input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    select, input {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    button {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active {
+      opacity: 0.9;
+    }
+    .badge {
+      display: inline-block;
+      background: #1d4ed8;
+      color: #dbeafe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">O'zbekiston bozori</span>
+    <h2>SMM, Donat & Virtual Nomer</h2>
+    <p>Xizmat turini tanlang va buyurtmani botga yuboring.</p>
+  </div>
+
+  <div class="card">
+    <label for="category">Yo'nalish</label>
+    <select id="category">
+      <option value="smm">SMM Xizmatlar (Telegram, Instagram, TikTok, YouTube)</option>
+      <option value="donate">O'yin Donatlari (PUBG UC, Free Fire)</option>
+      <option value="number">Virtual Nomerlar (UZ, RU, ID, WhatsApp)</option>
+    </select>
+
+    <label for="service">Xizmat / Paket</label>
+    <select id="service">
+      <option value="Telegram obunachi (1000 ta) - 15 000 so'm">Telegram obunachi (1000 ta) - 15 000 so'm</option>
+      <option value="Instagram layk (1000 ta) - 10 000 so'm">Instagram layk (1000 ta) - 10 000 so'm</option>
+      <option value="TikTok ko'rish (10 000 ta) - 12 000 so'm">TikTok ko'rish (10 000 ta) - 12 000 so'm</option>
+      <option value="YouTube ko'rish (1000 ta) - 18 000 so'm">YouTube ko'rish (1000 ta) - 18 000 so'm</option>
+    </select>
+
+    <label for="target">Havola, ID yoki raqam</label>
+    <input id="target" type="text" placeholder="Masalan: https://t.me/kanal yoki PUBG ID" />
+
+    <button id="sendBtn" type="button">Buyurtma berish</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    const categoryEl = document.getElementById("category");
+    const serviceEl = document.getElementById("service");
+    const targetEl = document.getElementById("target");
+    const sendBtn = document.getElementById("sendBtn");
+
+    const optionsByCategory = {
+      smm: [
+        "Telegram obunachi (1000 ta) - 15 000 so'm",
+        "Instagram layk (1000 ta) - 10 000 so'm",
+        "TikTok ko'rish (10 000 ta) - 12 000 so'm",
+        "YouTube ko'rish (1000 ta) - 18 000 so'm"
+      ],
+      donate: [
+        "PUBG Mobile 60 UC - 14 000 so'm",
+        "PUBG Mobile 325 UC - 68 000 so'm",
+        "Free Fire 100 Olmos - 15 000 so'm",
+        "Free Fire 310 Olmos - 42 000 so'm"
+      ],
+      number: [
+        "WhatsApp UZ (+998) - 12 000 so'm",
+        "Telegram RU (+7) - 9 000 so'm",
+        "WhatsApp ID (+62) - 7 000 so'm",
+        "Telegram ID (+62) - 8 000 so'm"
+      ]
+    };
+
+    categoryEl.addEventListener("change", () => {
+      const list = optionsByCategory[categoryEl.value] || [];
+      serviceEl.innerHTML = "";
+      list.forEach((item) => {
+        const opt = document.createElement("option");
+        opt.value = item;
+        opt.textContent = item;
+        serviceEl.appendChild(opt);
+      });
+    });
+
+    sendBtn.addEventListener("click", () => {
+      const target = targetEl.value.trim();
+      if (!target) {
+        tg.showAlert("Iltimos, havola, ID yoki ma'lumot kiriting!");
+        return;
+      }
+
+      const payload = {
+        category: categoryEl.value,
+        service: serviceEl.value,
+        target: target
+      };
+
+      tg.sendData(JSON.stringify(payload));
+      tg.close();
+    });
+  </script>
+</body>
+</html>
